@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dashboard — Grindpoint</title>
+<link rel="stylesheet" href="css/style.css"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c9a84c'/><text y='24' x='5' font-size='22' font-weight='900' fill='%230a0800'>G</text></svg>"/>
+</head>
+<body>
+
+<!-- WITHDRAWAL MODAL -->
+<div class="modal-overlay" id="withdrawModal">
+  <div class="modal-box">
+    <button class="modal-close">✕</button>
+    <h2 style="font-family:var(--serif);font-size:22px;margin-bottom:8px;">Withdraw Funds</h2>
+    <p style="color:var(--text-dim);font-size:14px;margin-bottom:24px;">Enter your bank details to withdraw your earnings</p>
+    <div class="form-group"><label class="form-label">Amount (₦)</label><input type="number" id="wAmount" class="form-input" placeholder="Minimum ₦500" min="500"/><div class="error-msg"></div></div>
+    <div class="form-group"><label class="form-label">Bank</label>
+      <select id="wBank" class="form-input form-select">
+        <option value="">Select your bank</option>
+        <option>GTBank</option><option>Access Bank</option><option>Zenith Bank</option><option>First Bank</option>
+        <option>Opay</option><option>Palmpay</option><option>Kuda</option><option>Moniepoint</option>
+        <option>UBA</option><option>Sterling Bank</option><option>Fidelity Bank</option><option>Wema Bank</option>
+      </select><div class="error-msg"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Account Number</label><input type="text" id="wAccNum" class="form-input" placeholder="10-digit account number" maxlength="10" inputmode="numeric"/><div class="error-msg"></div></div>
+    <div class="form-group"><label class="form-label">Account Name</label><input type="text" id="wAccName" class="form-input" placeholder="Your full account name"/><div class="error-msg"></div></div>
+    <button onclick="submitWithdrawal()" class="btn btn-gold btn-block" id="wSubmitBtn" style="margin-top:4px;">Withdraw Now →</button>
+    <p style="text-align:center;font-size:12px;color:var(--text-faint);margin-top:12px;">Processing: 24 hours · Min: ₦500 · No fees</p>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar"><div class="container"><div class="navbar-inner">
+  <a href="index.html" class="logo"><div class="logo-mark">G</div>Grind<span class="accent">point</span></a>
+  <div class="nav-links">
+    <a href="dashboard.html" class="active">Dashboard</a>
+    <a href="tasks.html">Tasks</a>
+    <a href="leaderboard.html">Leaderboard</a>
+    <a href="referral.html">Referral</a>
+  </div>
+  <div class="nav-actions">
+    <div style="display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg2);">
+      <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--gold-dim));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#0a0800;">AO</div>
+      <span style="font-size:14px;font-weight:500;">Adeola</span>
+    </div>
+    <a href="index.html" class="btn btn-ghost btn-sm">Logout</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</div></div></nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="dashboard.html">📊 Dashboard</a><a href="tasks.html">✅ Tasks</a>
+  <a href="leaderboard.html">🏆 Leaderboard</a><a href="referral.html">🔗 Referral</a>
+  <a href="index.html">🚪 Logout</a>
+</div>
+
+<div class="dash-page">
+  <div class="dash-layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-user">
+        <div class="user-avatar">AO</div>
+        <div class="user-name">Adeola Okonkwo</div>
+        <div class="user-level">⚡ Level 3 · Grinder</div>
+        <div style="margin-top:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim);margin-bottom:5px;"><span>Level Progress</span><span>72%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:72%;"></div></div>
+          <div style="font-size:11px;color:var(--text-faint);margin-top:4px;">720 / 1,000 XP to Level 4</div>
+        </div>
+      </div>
+      <div class="sidebar-nav">
+        <div class="nav-section-label">Main</div>
+        <a href="dashboard.html" class="active"><span class="nav-icon">📊</span> Dashboard</a>
+        <a href="tasks.html"><span class="nav-icon">✅</span> Browse Tasks</a>
+        <a href="leaderboard.html"><span class="nav-icon">🏆</span> Leaderboard</a>
+        <a href="referral.html"><span class="nav-icon">🔗</span> Referral</a>
+        <div class="nav-section-label">Account</div>
+        <a href="#"><span class="nav-icon">👤</span> Profile</a>
+        <a href="#"><span class="nav-icon">💳</span> Payment Methods</a>
+        <a href="#"><span class="nav-icon">📜</span> Transaction History</a>
+        <a href="#"><span class="nav-icon">🔔</span> Notifications <span style="background:var(--gold);color:#0a0800;font-size:10px;font-weight:700;padding:1px 6px;border-radius:100px;margin-left:4px;">3</span></a>
+        <div class="nav-section-label">Support</div>
+        <a href="about.html#faq"><span class="nav-icon">❓</span> Help Centre</a>
+        <a href="index.html"><span class="nav-icon">🚪</span> Logout</a>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="dash-main">
+
+      <!-- HEADER -->
+      <div class="dash-header">
+        <div class="dash-greeting" id="dashGreeting">Welcome back, Adeola! 👋</div>
+        <div class="dash-date" id="dashDate"></div>
+      </div>
+
+      <!-- BALANCE CARD -->
+      <div class="balance-card">
+        <div class="balance-label">💰 Available Balance</div>
+        <div class="balance-amount" id="balanceDisplay">₦12,500</div>
+        <div class="balance-sub">Total earned: ₦24,300 · Withdrawn: ₦11,800</div>
+        <div class="balance-actions">
+          <button class="btn btn-gold" onclick="openModal('withdrawModal')">💸 Withdraw Funds</button>
+          <a href="tasks.html" class="btn btn-outline">➕ Earn More</a>
+        </div>
+      </div>
+
+      <!-- QUICK STATS -->
+      <div class="quick-stats">
+        <div class="qs-card"><div class="qs-icon">✅</div><div class="qs-value">48</div><div class="qs-label">Tasks Completed</div></div>
+        <div class="qs-card"><div class="qs-icon">⭐</div><div class="qs-value">720</div><div class="qs-label">Total XP Points</div></div>
+        <div class="qs-card"><div class="qs-icon">👥</div><div class="qs-value">12</div><div class="qs-label">Referrals</div></div>
+      </div>
+
+      <!-- QUICK TASKS -->
+      <div class="dash-section">
+        <div class="dash-section-header">
+          <div class="dash-section-title">⚡ Quick Tasks</div>
+          <a href="tasks.html" class="btn btn-ghost btn-sm">View All →</a>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="task-row"><div class="task-left"><div class="task-ico">📋</div><div><div class="task-name">Consumer Preference Survey</div><div class="task-meta">Survey · 5 mins · 48 slots left</div></div></div><div class="task-right" style="display:flex;align-items:center;gap:12px;"><div><div class="task-reward">₦350</div><div class="task-time">⏱ 5 mins</div></div><button class="btn btn-gold btn-sm quick-task-btn" data-reward="350">Start</button></div></div>
+          <div class="task-row"><div class="task-left"><div class="task-ico">▶️</div><div><div class="task-name">Watch & Rate Product Ad</div><div class="task-meta">Video · 2 mins · 120 slots left</div></div></div><div class="task-right" style="display:flex;align-items:center;gap:12px;"><div><div class="task-reward">₦150</div><div class="task-time">⏱ 2 mins</div></div><button class="btn btn-gold btn-sm quick-task-btn" data-reward="150">Start</button></div></div>
+          <div class="task-row"><div class="task-left"><div class="task-ico">📱</div><div><div class="task-name">Follow & Comment on Instagram</div><div class="task-meta">Social · 3 mins · 75 slots left</div></div></div><div class="task-right" style="display:flex;align-items:center;gap:12px;"><div><div class="task-reward">₦200</div><div class="task-time">⏱ 3 mins</div></div><button class="btn btn-gold btn-sm quick-task-btn" data-reward="200">Start</button></div></div>
+          <div class="task-row"><div class="task-left"><div class="task-ico">📲</div><div><div class="task-name">Test New Food Delivery App</div><div class="task-meta">App Test · 10 mins · 20 slots left</div></div></div><div class="task-right" style="display:flex;align-items:center;gap:12px;"><div><div class="task-reward">₦750</div><div class="task-time">⏱ 10 mins</div></div><button class="btn btn-gold btn-sm quick-task-btn" data-reward="750">Start</button></div></div>
+        </div>
+      </div>
+
+      <!-- REFERRAL SNIPPET -->
+      <div class="balance-card mb-24">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-size:12px;color:var(--text-dim);margin-bottom:4px;">🔗 Your Referral Code</div>
+            <div style="font-family:var(--serif);font-size:22px;font-weight:800;color:var(--gold-light);letter-spacing:3px;">GRIND-ADE78</div>
+            <div style="font-size:13px;color:var(--text-dim);margin-top:4px;">₦300 per referral · 12 referrals = <span class="text-gold">₦3,600 earned</span></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button onclick="copyText('GRIND-ADE78','Referral code copied!')" class="btn btn-gold btn-sm">📋 Copy Code</button>
+            <a href="referral.html" class="btn btn-outline btn-sm">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVITY -->
+      <div class="dash-section">
+        <div class="dash-section-header">
+          <div class="dash-section-title">📜 Recent Activity</div>
+        </div>
+        <div class="card" style="padding:0 22px;" id="activityFeed">
+          <div class="activity-item"><div class="activity-dot"></div><div class="activity-text">Completed: Consumer Preference Survey</div><div class="activity-time">2 hrs ago</div><div class="activity-amount">+₦350</div></div>
+          <div class="activity-item"><div class="activity-dot"></div><div class="activity-text">Referral bonus: Emeka N. joined</div><div class="activity-time">5 hrs ago</div><div class="activity-amount">+₦300</div></div>
+          <div class="activity-item"><div class="activity-dot"></div><div class="activity-text">Completed: Watch & Rate YouTube Ad</div><div class="activity-time">Yesterday</div><div class="activity-amount">+₦150</div></div>
+          <div class="activity-item"><div class="activity-dot" style="background:#ffc800;"></div><div class="activity-text">Withdrawal processed to GTBank</div><div class="activity-time">2 days ago</div><div class="activity-amount" style="color:#ffc800;">-₦5,000</div></div>
+          <div class="activity-item"><div class="activity-dot"></div><div class="activity-text">Completed: App Testing Task</div><div class="activity-time">3 days ago</div><div class="activity-amount">+₦750</div></div>
+        </div>
+      </div>
+
+    </div><!-- /dash-main -->
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+// Date greeting
+const now = new Date();
+const hour = now.getHours();
+const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+document.getElementById('dashGreeting').textContent = `${greet}, Adeola! 👋`;
+document.getElementById('dashDate').textContent = now.toLocaleDateString('en-NG', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+// Quick task buttons
+let balance = 12500;
+document.querySelectorAll('.quick-task-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    setBtnLoading(this, '⏳ Processing…');
+    setTimeout(() => {
+      const reward = parseInt(this.dataset.reward);
+      balance += reward;
+      document.getElementById('balanceDisplay').textContent = '₦' + balance.toLocaleString();
+      showToast(`Task completed! ₦${reward.toLocaleString()} added to your balance 🎉`);
+      this.textContent = '✅ Done';
+      this.disabled = true;
+      this.style.background = 'var(--gold-glow)';
+      this.style.color = 'var(--gold-light)';
+      this.style.border = '1px solid var(--gold-border)';
+    }, 2000);
+  });
+});
+
+// Withdrawal
+function submitWithdrawal() {
+  const amount = parseFloat(document.getElementById('wAmount').value);
+  const bank = document.getElementById('wBank').value;
+  const accNum = document.getElementById('wAccNum').value.trim();
+  const accName = document.getElementById('wAccName').value.trim();
+  if (!amount || amount < 500) { showToast('Minimum withdrawal is ₦500', 'error'); return; }
+  if (amount > balance) { showToast(`Insufficient balance. Your balance is ₦${balance.toLocaleString()}`, 'error'); return; }
+  if (!bank) { showToast('Please select your bank', 'error'); return; }
+  if (!/^\d{10}$/.test(accNum)) { showToast('Account number must be exactly 10 digits', 'error'); return; }
+  if (accName.length < 3) { showToast('Please enter your account name', 'error'); return; }
+  const btn = document.getElementById('wSubmitBtn');
+  setBtnLoading(btn, 'Submitting…');
+  setTimeout(() => {
+    closeModal('withdrawModal');
+    balance -= amount;
+    document.getElementById('balanceDisplay').textContent = '₦' + balance.toLocaleString();
+    showToast(`Withdrawal of ₦${amount.toLocaleString()} submitted! We'll pay within 24 hours ✅`);
+    resetBtn(btn);
+  }, 1500);
+}
+</script>
+</body>
+</html>

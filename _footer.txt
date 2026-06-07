@@ -1,0 +1,39 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><div class="logo-mark">G</div>Grind<span class="accent">point</span></a>
+        <p>Nigeria's most trusted online earning platform. Complete simple tasks, earn real Naira, build financial freedom.</p>
+        <div class="footer-socials mt-16">
+          <div class="soc-btn">𝕏</div>
+          <div class="soc-btn">📷</div>
+          <div class="soc-btn">💬</div>
+          <div class="soc-btn">✈️</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="tasks.html">Browse Tasks</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="referral.html">Referral Programme</a>
+        <a href="dashboard.html">My Dashboard</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="about.html">About Us</a>
+        <a href="about.html#contact">Contact</a>
+        <a href="about.html#faq">FAQs</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Grindpoint Technologies Ltd. All rights reserved. RC: 1234567</p>
+      <p>🇳🇬 Proudly Nigerian</p>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js"></script>

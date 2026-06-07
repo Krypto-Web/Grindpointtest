@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Panel — Grindpoint</title>
+<meta name="robots" content="noindex,nofollow"/>
+<link rel="stylesheet" href="css/style.css"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c9a84c'/><text y='24' x='5' font-size='22' font-weight='900' fill='%230a0800'>G</text></svg>"/>
+</head>
+<body>
+
+<!-- LOGIN GATE -->
+<div id="loginGate" style="position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:40px;max-width:420px;width:100%;">
+    <div class="text-center mb-24">
+      <div style="font-size:38px;margin-bottom:12px;">🔐</div>
+      <h2 style="font-family:var(--serif);font-size:24px;">Admin Access</h2>
+      <p style="color:var(--text-dim);font-size:14px;margin-top:8px;">Restricted to authorised Grindpoint staff only.</p>
+    </div>
+    <div class="form-group"><label class="form-label">Admin Email</label><input type="email" id="adminEmail" class="form-input" placeholder="admin@grindpoint.com.ng"/></div>
+    <div class="form-group"><label class="form-label">Password</label><input type="password" id="adminPassword" class="form-input" placeholder="Admin password"/></div>
+    <button onclick="adminLogin()" class="btn btn-gold btn-block" id="loginBtn">Access Admin Panel</button>
+    <div style="text-align:center;margin-top:16px;"><a href="index.html" style="color:var(--text-dim);font-size:14px;">← Back to main site</a></div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="adminNav" style="display:none;">
+  <div class="container"><div class="navbar-inner">
+    <a href="index.html" class="logo"><div class="logo-mark" style="background:linear-gradient(135deg,#ff8080,#cc4040);">⚙</div>Grind<span class="accent">point</span> <span style="font-size:12px;color:#ff8080;margin-left:6px;font-weight:600;">ADMIN</span></a>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span class="label" style="background:rgba(255,80,80,.08);border-color:rgba(255,80,80,.2);color:#ff8080;">🔴 Admin Mode</span>
+      <button onclick="adminLogout()" class="btn btn-outline btn-sm">Logout</button>
+    </div>
+  </div></div>
+</nav>
+
+<!-- ADMIN BODY -->
+<div id="adminBody" style="display:none;padding-top:70px;">
+  <div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <div class="admin-sidebar">
+      <div style="font-size:10px;color:var(--text-faint);text-transform:uppercase;font-weight:700;letter-spacing:1.5px;padding:0 8px;margin-bottom:12px;">Navigation</div>
+      <div class="sidebar-nav">
+        <a href="#" class="active" onclick="showSection('overview',this)"><span class="nav-icon">📊</span> Overview</a>
+        <a href="#" onclick="showSection('users',this)"><span class="nav-icon">👥</span> Users</a>
+        <a href="#" onclick="showSection('tasks',this)"><span class="nav-icon">✅</span> Tasks</a>
+        <a href="#" onclick="showSection('withdrawals',this)"><span class="nav-icon">💸</span> Withdrawals</a>
+        <a href="#" onclick="showSection('referrals',this)"><span class="nav-icon">🔗</span> Referrals</a>
+        <a href="#" onclick="showSection('settings',this)"><span class="nav-icon">⚙️</span> Settings</a>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="admin-main">
+
+      <!-- OVERVIEW -->
+      <div id="section-overview">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+          <div><h1 style="font-family:var(--serif);font-size:26px;">Dashboard Overview</h1><div style="color:var(--text-dim);font-size:14px;margin-top:4px;" id="adminDate"></div></div>
+          <button class="btn btn-gold btn-sm" onclick="showToast('Data refreshed!')">🔄 Refresh</button>
+        </div>
+        <div class="admin-stats">
+          <div class="admin-stat"><div class="admin-stat-label">Total Users</div><div class="admin-stat-value">50,421</div><div class="admin-stat-sub">↑ +287 today</div></div>
+          <div class="admin-stat"><div class="admin-stat-label">Total Paid Out</div><div class="admin-stat-value">₦12.4M</div><div class="admin-stat-sub">↑ +₦382K this week</div></div>
+          <div class="admin-stat"><div class="admin-stat-label">Active Tasks</div><div class="admin-stat-value">1,248</div><div class="admin-stat-sub">23 expired today</div></div>
+          <div class="admin-stat"><div class="admin-stat-label">Pending Withdrawals</div><div class="admin-stat-value" style="color:#ffc800;">₦48,200</div><div class="admin-stat-sub">142 requests</div></div>
+        </div>
+        <!-- Activity feed -->
+        <div class="data-table mt-24">
+          <div style="padding:14px 20px;background:var(--bg3);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;"><div style="font-weight:700;font-size:15px;">⚡ Recent Activity</div></div>
+          <div style="padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:12px;align-items:center;font-size:14px;"><div class="activity-dot"></div><div style="flex:1;">New user registered: <strong>Amaka Osei</strong> (Lagos)</div><div style="color:var(--text-dim);font-size:13px;">2 mins ago</div></div>
+          <div style="padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:12px;align-items:center;font-size:14px;"><div class="activity-dot" style="background:#ffc800;"></div><div style="flex:1;">Withdrawal request: <strong>Adeola O.</strong> — ₦5,000 to GTBank</div><div style="color:var(--text-dim);font-size:13px;">5 mins ago</div></div>
+          <div style="padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:12px;align-items:center;font-size:14px;"><div class="activity-dot"></div><div style="flex:1;">Task completed: <strong>Consumer Survey</strong> by Emeka K.</div><div style="color:var(--text-dim);font-size:13px;">8 mins ago</div></div>
+          <div style="padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:12px;align-items:center;font-size:14px;"><div class="activity-dot" style="background:#ff6060;"></div><div style="flex:1;">⚠️ Fraud alert: Multiple accounts from same IP</div><div style="color:var(--text-dim);font-size:13px;">12 mins ago</div></div>
+        </div>
+      </div>
+
+      <!-- USERS -->
+      <div id="section-users" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+          <h1 style="font-family:var(--serif);font-size:24px;">User Management</h1>
+          <div style="display:flex;gap:10px;"><input type="text" class="form-input" placeholder="🔍 Search users…" style="width:220px;" oninput="filterUsers(this.value)"/><button class="btn btn-gold btn-sm" onclick="showToast('Exporting…')">Export CSV</button></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;" class="filter-bar">
+          <button class="filter-btn active" onclick="showToast('All users')">All (50,421)</button>
+          <button class="filter-btn" onclick="showToast('Active users')">Active (47,830)</button>
+          <button class="filter-btn" onclick="showToast('Pending users')">Pending (1,854)</button>
+          <button class="filter-btn" onclick="showToast('Banned users')">Banned (737)</button>
+        </div>
+        <div class="data-table" id="usersTable">
+          <table>
+            <thead><tr><th>User</th><th>State</th><th>Joined</th><th>Earnings</th><th>Tasks</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td><div style="font-weight:600;">Fatima Chukwu</div><div style="font-size:12px;color:var(--text-dim);">fatima@gmail.com</div></td><td>FCT Abuja</td><td>Mar 2024</td><td class="text-gold" style="font-weight:600;">₦62,800</td><td>89</td><td><span class="status-pill pill-active">Active</span></td><td><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm" onclick="showToast('Viewing profile')">View</button><button class="btn btn-outline btn-sm" onclick="showToast('User warned')" style="border-color:rgba(255,200,0,.3);color:#ffc800;">Warn</button><button class="btn btn-danger btn-sm" onclick="showToast('User banned')">Ban</button></div></td></tr>
+              <tr><td><div style="font-weight:600;">Emeka Kelechi</div><div style="font-size:12px;color:var(--text-dim);">emeka.k@yahoo.com</div></td><td>Enugu</td><td>Jan 2024</td><td class="text-gold" style="font-weight:600;">₦38,750</td><td>62</td><td><span class="status-pill pill-active">Active</span></td><td><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm" onclick="showToast('Viewing profile')">View</button><button class="btn btn-outline btn-sm" onclick="showToast('User warned')" style="border-color:rgba(255,200,0,.3);color:#ffc800;">Warn</button><button class="btn btn-danger btn-sm" onclick="showToast('User banned')">Ban</button></div></td></tr>
+              <tr><td><div style="font-weight:600;">Spam Account</div><div style="font-size:12px;color:var(--text-dim);">spam@temp.com</div></td><td>Unknown</td><td>Nov 2025</td><td style="color:var(--text-dim);">₦0</td><td>0</td><td><span class="status-pill pill-banned">Banned</span></td><td><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm" onclick="showToast('Account restored')" style="border-color:rgba(201,168,76,.3);color:var(--gold);">Restore</button></div></td></tr>
+              <tr><td><div style="font-weight:600;">Grace Ike</div><div style="font-size:12px;color:var(--text-dim);">grace.i@gmail.com</div></td><td>Rivers</td><td>Jun 2024</td><td class="text-gold" style="font-weight:600;">₦24,100</td><td>43</td><td><span class="status-pill pill-pending">Pending</span></td><td><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm" onclick="showToast('User approved!')" style="border-color:rgba(201,168,76,.3);color:var(--gold);">Approve</button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- WITHDRAWALS -->
+      <div id="section-withdrawals" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+          <h1 style="font-family:var(--serif);font-size:24px;">Withdrawal Requests</h1>
+          <button class="btn btn-gold btn-sm" onclick="showToast('All 142 withdrawals approved! Processing…')">✅ Approve All Pending</button>
+        </div>
+        <div class="admin-stats" style="grid-template-columns:repeat(3,1fr);">
+          <div class="admin-stat"><div class="admin-stat-label">Pending</div><div class="admin-stat-value" style="color:#ffc800;">₦48,200</div><div class="admin-stat-sub">142 requests</div></div>
+          <div class="admin-stat"><div class="admin-stat-label">Processed Today</div><div class="admin-stat-value">₦382,500</div><div class="admin-stat-sub">847 payments</div></div>
+          <div class="admin-stat"><div class="admin-stat-label">Failed (retry)</div><div class="admin-stat-value" style="color:#ff6060;">₦12,000</div><div class="admin-stat-sub">8 failed</div></div>
+        </div>
+        <div class="data-table mt-24">
+          <table>
+            <thead><tr><th>User</th><th>Amount</th><th>Bank</th><th>Account</th><th>Requested</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><div style="font-weight:600;">Adeola Okonkwo</div></td><td class="text-gold" style="font-weight:700;">₦5,000</td><td>GTBank</td><td>0123456789</td><td>2 hrs ago</td><td><span class="status-pill pill-pending">Pending</span></td><td><button class="btn btn-gold btn-sm" onclick="showToast('₦5,000 marked as paid!')">Mark Paid</button></td></tr>
+              <tr><td><div style="font-weight:600;">Tunde Musa</div></td><td class="text-gold" style="font-weight:700;">₦2,500</td><td>Opay</td><td>0987654321</td><td>4 hrs ago</td><td><span class="status-pill pill-pending">Pending</span></td><td><button class="btn btn-gold btn-sm" onclick="showToast('₦2,500 marked as paid!')">Mark Paid</button></td></tr>
+              <tr><td><div style="font-weight:600;">Ngozi Uche</div></td><td class="text-gold" style="font-weight:700;">₦1,000</td><td>Kuda</td><td>0456789012</td><td>6 hrs ago</td><td><span class="status-pill pill-paid">Paid</span></td><td><button class="btn btn-outline btn-sm" disabled style="opacity:.4;">Done</button></td></tr>
+              <tr><td><div style="font-weight:600;">Ibrahim Dauda</div></td><td style="color:#ff6060;font-weight:700;">₦3,500</td><td>First Bank</td><td>0789012345</td><td>1 day ago</td><td><span class="status-pill pill-banned">Failed</span></td><td><button class="btn btn-outline btn-sm" onclick="showToast('Retrying payment…')" style="border-color:rgba(255,200,0,.3);color:#ffc800;">Retry</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TASKS -->
+      <div id="section-tasks" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+          <h1 style="font-family:var(--serif);font-size:24px;">Task Management</h1>
+          <button class="btn btn-gold btn-sm" onclick="showToast('New task form — coming soon!')">➕ Add Task</button>
+        </div>
+        <div class="data-table">
+          <table>
+            <thead><tr><th>Task</th><th>Category</th><th>Reward</th><th>Slots</th><th>Completions</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td><div style="font-weight:600;">Consumer Electronics Survey</div></td><td>Survey</td><td class="text-gold" style="font-weight:600;">₦350</td><td>48</td><td>152</td><td><span class="status-pill pill-active">Active</span></td><td><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm" onclick="showToast('Editing task…')">Edit</button><button class="btn btn-outline btn-sm" onclick="showToast('Task paused')" style="border-color:rgba(255,200,0,.3);color:#ffc800;">Pause</button></div></td></tr>
+              <tr><td><div style="font-weight:600;">Watch & Rate YouTube Ad</div></td><td>Video</td><td class="text-gold" style="font-weight:600;">₦150</td><td>120</td><td>880</td><td><span class="status-pill pill-active">Active</span></td><td><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm" onclick="showToast('Editing task…')">Edit</button><button class="btn btn-outline btn-sm" onclick="showToast('Task paused')" style="border-color:rgba(255,200,0,.3);color:#ffc800;">Pause</button></div></td></tr>
+              <tr><td><div style="font-weight:600;">Old Referral Campaign Q2</div></td><td>Referral</td><td style="color:var(--text-dim);font-weight:600;">₦200</td><td>0</td><td>500</td><td><span class="status-pill pill-banned">Expired</span></td><td><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm" onclick="showToast('Task renewed!')" style="border-color:rgba(201,168,76,.3);color:var(--gold);">Renew</button><button class="btn btn-danger btn-sm" onclick="showToast('Task deleted')">Delete</button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- REFERRALS -->
+      <div id="section-referrals" style="display:none;">
+        <h1 style="font-family:var(--serif);font-size:24px;margin-bottom:20px;">Referral Analytics</h1>
+        <div class="admin-stats">
+          <div class="admin-stat"><div class="admin-stat-label">Total Referrals</div><div class="admin-stat-value">18,420</div></div>
+          <div class="admin-stat"><div class="admin-stat-label">Bonuses Paid</div><div class="admin-stat-value">₦5.5M</div></div>
+          <div class="admin-stat"><div class="admin-stat-label">Avg Refs/User</div><div class="admin-stat-value">3.7</div></div>
+          <div class="admin-stat"><div class="admin-stat-label">Top Referrer</div><div class="admin-stat-value" style="font-size:18px;line-height:1.4;">Fatima C.<br/>247 refs</div></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="section-settings" style="display:none;">
+        <h1 style="font-family:var(--serif);font-size:24px;margin-bottom:20px;">Platform Settings</h1>
+        <div class="card" style="max-width:580px;">
+          <div style="font-weight:700;font-size:16px;margin-bottom:20px;font-family:var(--serif);">General Settings</div>
+          <div class="form-group"><label class="form-label">Minimum Withdrawal (₦)</label><input type="number" class="form-input" value="500"/></div>
+          <div class="form-group"><label class="form-label">Referral Bonus (₦)</label><input type="number" class="form-input" value="300"/></div>
+          <div class="form-group"><label class="form-label">Welcome Bonus (₦)</label><input type="number" class="form-input" value="250"/></div>
+          <div class="form-group"><label class="form-label">Registration Status</label><select class="form-input form-select"><option>Open (accepting new users)</option><option>Closed (maintenance mode)</option></select></div>
+          <button class="btn btn-gold" onclick="showToast('Settings saved!')">Save Settings</button>
+        </div>
+      </div>
+
+    </div><!-- /admin-main -->
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+// Set date
+document.getElementById('adminDate').textContent = new Date().toLocaleDateString('en-NG', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+function adminLogin() {
+  const email = document.getElementById('adminEmail').value.trim();
+  const pass = document.getElementById('adminPassword').value;
+  if (!email || !pass) { showToast('Please enter your credentials', 'error'); return; }
+  const btn = document.getElementById('loginBtn');
+  setBtnLoading(btn, 'Verifying…');
+  setTimeout(() => {
+    resetBtn(btn);
+    // In production this hits /api/auth/login and checks role === 'admin'
+    if (email.includes('@') && pass.length >= 6) {
+      document.getElementById('loginGate').style.display = 'none';
+      document.getElementById('adminNav').style.display = 'block';
+      document.getElementById('adminBody').style.display = 'block';
+      showToast('Welcome, Admin! 👋');
+    } else {
+      showToast('Invalid credentials', 'error');
+    }
+  }, 1000);
+}
+
+function adminLogout() {
+  document.getElementById('loginGate').style.display = 'flex';
+  document.getElementById('adminNav').style.display = 'none';
+  document.getElementById('adminBody').style.display = 'none';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('loginGate').style.display !== 'none') adminLogin();
+});
+
+function showSection(name, btn) {
+  document.querySelectorAll('[id^="section-"]').forEach(s => s.style.display = 'none');
+  document.getElementById('section-' + name).style.display = 'block';
+  document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function filterUsers(val) {
+  document.querySelectorAll('#usersTable tbody tr').forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(val.toLowerCase()) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

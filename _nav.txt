@@ -1,0 +1,32 @@
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">G</div>
+        Grind<span class="accent">point</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="tasks.html">Tasks</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="referral.html">Referral</a>
+        <a href="about.html">About</a>
+      </div>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Sign In</a>
+        <a href="register.html" class="btn btn-gold btn-sm">Join Free</a>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a>
+  <a href="tasks.html">✅ Tasks</a>
+  <a href="leaderboard.html">🏆 Leaderboard</a>
+  <a href="referral.html">🔗 Referral</a>
+  <a href="about.html">ℹ️ About</a>
+  <a href="login.html" class="btn btn-outline">Sign In</a>
+  <a href="register.html" class="btn btn-gold">Join Free →</a>
+</div>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Browse Tasks — Grindpoint</title>
+<link rel="stylesheet" href="css/style.css"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c9a84c'/><text y='24' x='5' font-size='22' font-weight='900' fill='%230a0800'>G</text></svg>"/>
+</head>
+<body>
+<nav class="navbar"><div class="container"><div class="navbar-inner">
+  <a href="index.html" class="logo"><div class="logo-mark">G</div>Grind<span class="accent">point</span></a>
+  <div class="nav-links"><a href="index.html">Home</a><a href="tasks.html">Tasks</a><a href="leaderboard.html">Leaderboard</a><a href="referral.html">Referral</a><a href="about.html">About</a></div>
+  <div class="nav-actions"><a href="login.html" class="btn btn-outline btn-sm">Sign In</a><a href="register.html" class="btn btn-gold btn-sm">Join Free</a><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div>
+</div></div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="index.html">🏠 Home</a><a href="tasks.html">✅ Tasks</a><a href="leaderboard.html">🏆 Leaderboard</a><a href="referral.html">🔗 Referral</a><a href="login.html" class="btn btn-outline">Sign In</a><a href="register.html" class="btn btn-gold">Join Free</a></div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="gold-rule"></div>
+    <span class="label">🔥 1,248 Tasks Available</span>
+    <h1 class="page-hero-title">Browse & Complete Tasks</h1>
+    <p class="page-hero-sub">Pick any task that fits your schedule. Complete it, submit proof, and get paid. Simple.</p>
+  </div>
+</div>
+
+<div class="section" style="padding-top:0;">
+  <div class="container">
+
+    <!-- SEARCH + FILTER -->
+    <div class="card mb-24" style="padding:20px;">
+      <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+        <input type="text" id="taskSearch" class="form-input" placeholder="🔍  Search tasks…" style="flex:1;min-width:200px;"/>
+        <select id="sortTasks" class="form-input form-select" style="width:180px;">
+          <option value="reward-high">Highest Pay First</option>
+          <option value="reward-low">Lowest Pay First</option>
+          <option value="time-fast">Fastest First</option>
+        </select>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Tasks</button>
+        <button class="filter-btn" data-filter="survey">📋 Surveys</button>
+        <button class="filter-btn" data-filter="social">📱 Social</button>
+        <button class="filter-btn" data-filter="video">▶️ Video</button>
+        <button class="filter-btn" data-filter="app">📲 App Testing</button>
+        <button class="filter-btn" data-filter="data">📊 Data Entry</button>
+        <button class="filter-btn" data-filter="referral">🔗 Referral</button>
+      </div>
+    </div>
+
+    <!-- TASKS GRID -->
+    <div class="tasks-grid" id="tasksGrid">
+
+      <div class="task-card-full" data-category="survey">
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <div class="task-ico" style="flex-shrink:0;">📋</div>
+          <div><div class="task-cat">Survey</div><div class="task-title-full">Consumer Electronics Usage Survey</div></div>
+        </div>
+        <p class="task-desc">Share honest opinions about smartphone brands in Nigeria. A tech company needs real consumer data. Takes 5–7 minutes.</p>
+        <div class="task-tags"><span class="tag">📋 8 Questions</span><span class="tag">⏱ 5-7 mins</span><span class="tag">🟢 Easy</span><span class="tag">48 slots left</span></div>
+        <div class="task-footer"><div><div class="task-reward-big">₦350</div><div style="font-size:12px;color:var(--text-faint);">+ 35 XP</div></div><a href="register.html" class="btn btn-gold btn-sm">Start Task →</a></div>
+      </div>
+
+      <div class="task-card-full" data-category="social">
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <div class="task-ico" style="flex-shrink:0;">📱</div>
+          <div><div class="task-cat">Social Media</div><div class="task-title-full">Follow Instagram Business Page & Comment</div></div>
+        </div>
+        <p class="task-desc">Follow a verified Nigerian business page and leave genuine comments on their latest 3 posts. Screenshot required as proof.</p>
+        <div class="task-tags"><span class="tag">📸 Screenshot</span><span class="tag">⏱ 3 mins</span><span class="tag">🟢 Easy</span><span class="tag">75 slots left</span></div>
+        <div class="task-footer"><div><div class="task-reward-big">₦200</div><div style="font-size:12px;color:var(--text-faint);">+ 20 XP</div></div><a href="register.html" class="btn btn-gold btn-sm">Start Task →</a></div>
+      </div>
+
+      <div class="task-card-full" data-category="video">
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <div class="task-ico" style="flex-shrink:0;">▶️</div>
+          <div><div class="task-cat">Video</div><div class="task-title-full">Watch Full YouTube Ad & Rate It</div></div>
+        </div>
+        <p class="task-desc">Watch a 90-second product advertisement completely (no skipping) and fill out a quick rating form. Very easy, great payout per minute.</p>
+        <div class="task-tags"><span class="tag">▶️ 90 secs</span><span class="tag">⏱ 2 mins</span><span class="tag">🟢 Very Easy</span><span class="tag">120 slots left</span></div>
+        <div class="task-footer"><div><div class="task-reward-big">₦150</div><div style="font-size:12px;color:var(--text-faint);">+ 15 XP</div></div><a href="register.html" class="btn btn-gold btn-sm">Start Task →</a></div>
+      </div>
+
+      <div class="task-card-full" data-category="app">
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <div class="task-ico" style="flex-shrink:0;">📲</div>
+          <div><div class="task-cat">App Testing</div><div class="task-title-full">Test New Fintech App & Report Bugs</div></div>
+        </div>
+        <p class="task-desc">Download a new fintech app, complete the onboarding process, and report your experience. Screenshot required. Developers need Nigerian user feedback.</p>
+        <div class="task-tags"><span class="tag">📱 Android</span><span class="tag">⏱ 10-15 mins</span><span class="tag">🟡 Medium</span><span class="tag">20 slots left</span></div>
+        <div class="task-footer"><div><div class="task-reward-big">₦750</div><div style="font-size:12px;color:var(--text-faint);">+ 75 XP</div></div><a href="register.html" class="btn btn-gold btn-sm">Start Task →</a></div>
+      </div>
+
+      <div class="task-card-full" data-category="social">
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <div class="task-ico" style="flex-shrink:0;">🐦</div>
+          <div><div class="task-cat">Social Media</div><div class="task-title-full">Retweet & Quote Tweet Brand Post</div></div>
+        </div>
+        <p class="task-desc">Retweet an official brand post and add a genuine quote tweet (not copy-paste). Your Twitter/X account must be older than 30 days.</p>
+        <div class="task-tags"><span class="tag">🐦 Twitter/X</span><span class="tag">⏱ 1 min</span><span class="tag">🟢 Very Easy</span><span class="tag">200 slots left</span></div>
+        <div class="task-footer"><div><div class="task-reward-big">₦100</div><div style="font-size:12px;color:var(--text-faint);">+ 10 XP</div></div><a href="register.html" class="btn btn-gold btn-sm">Start Task →</a></div>
+      </div>
+
+      <div class="task-card-full" data-category="survey">
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <div class="task-ico" style="flex-shrink:0;">🏥</div>
+          <div><div class="task-cat">Survey</div><div class="task-title-full">Healthcare Access in Nigeria Survey</div></div>
+        </div>
+        <p class="task-desc">Share your experience accessing healthcare in your state. NGO research project. Answers are anonymous and used for policy improvement.</p>
+        <div class="task-tags"><span class="tag">📋 15 Questions</span><span class="tag">⏱ 8-10 mins</span><span class="tag">🟡 Medium</span><span class="tag">30 slots left</span></div>
+        <div class="task-footer"><div><div class="task-reward-big">₦500</div><div style="font-size:12px;color:var(--text-faint);">+ 50 XP</div></div><a href="register.html" class="btn btn-gold btn-sm">Start Task →</a></div>
+      </div>
+
+      <div class="task-card-full" data-category="data">
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <div class="task-ico" style="flex-shrink:0;">📊</div>
+          <div><div class="task-cat">Data Entry</div><div class="task-title-full">Transcribe Audio Recording (Yoruba)</div></div>
+        </div>
+        <p class="task-desc">Listen to a 3-minute audio clip and type what is being said. Must be a Yoruba speaker. Used for AI language model training.</p>
+        <div class="task-tags"><span class="tag">🎧 Audio</span><span class="tag">⏱ 20 mins</span><span class="tag">🔴 Advanced</span><span class="tag">Yoruba only</span></div>
+        <div class="task-footer"><div><div class="task-reward-big">₦1,200</div><div style="font-size:12px;color:var(--text-faint);">+ 120 XP</div></div><a href="register.html" class="btn btn-gold btn-sm">Start Task →</a></div>
+      </div>
+
+      <div class="task-card-full" data-category="referral">
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <div class="task-ico" style="flex-shrink:0;">🔗</div>
+          <div><div class="task-cat">Referral</div><div class="task-title-full">Refer a Friend & Earn ₦300</div></div>
+        </div>
+        <p class="task-desc">Share your unique referral link. When a friend signs up and completes their first task, you earn ₦300 automatically. No limit on referrals.</p>
+        <div class="task-tags"><span class="tag">♾ Unlimited</span><span class="tag">⏱ Passive</span><span class="tag">🟢 Very Easy</span></div>
+        <div class="task-footer"><div><div class="task-reward-big">₦300/ref</div><div style="font-size:12px;color:var(--text-faint);">+ 30 XP</div></div><a href="referral.html" class="btn btn-gold btn-sm">Get Link →</a></div>
+      </div>
+
+    </div><!-- /tasks-grid -->
+
+    <p id="noTasksMsg" style="display:none;text-align:center;color:var(--text-dim);padding:40px;">No tasks match your filter. Try a different category.</p>
+
+    <div class="text-center mt-32">
+      <a href="register.html" class="btn btn-gold btn-lg">Sign Up to Unlock All Tasks →</a>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-wrap mt-48">
+      <div class="cta-corner-br"></div>
+      <h2 class="cta-title">Start Earning in 2 Minutes</h2>
+      <p class="cta-sub">Create your free account and access over 1,000 tasks immediately.</p>
+      <div class="cta-actions"><a href="register.html" class="btn btn-gold btn-lg">Join Free →</a></div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer"><div class="container">
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-mark">G</div>Grind<span class="accent">point</span></a><p>Nigeria's most trusted online earning platform.</p></div>
+    <div class="footer-col"><h4>Platform</h4><a href="tasks.html">Browse Tasks</a><a href="leaderboard.html">Leaderboard</a><a href="referral.html">Referral</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="about.html#contact">Contact</a><a href="about.html#faq">FAQs</a></div>
+    <div class="footer-col"><h4>Legal</h4><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Grindpoint Technologies Ltd. RC: 1234567</p><p>🇳🇬 Proudly Nigerian</p></div>
+</div></footer>
+
+<script src="js/main.js"></script>
+<script>
+// Live task search
+document.getElementById('taskSearch').addEventListener('input', function() {
+  const q = this.value.toLowerCase();
+  document.querySelectorAll('.task-card-full').forEach(c => {
+    c.style.display = c.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+});
+</script>
+</body>
+</html>

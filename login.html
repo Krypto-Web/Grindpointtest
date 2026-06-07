@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sign In — Grindpoint</title>
+<link rel="stylesheet" href="css/style.css"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c9a84c'/><text y='24' x='5' font-size='22' font-weight='900' fill='%230a0800'>G</text></svg>"/>
+</head>
+<body>
+<nav class="navbar"><div class="container"><div class="navbar-inner">
+  <a href="index.html" class="logo"><div class="logo-mark">G</div>Grind<span class="accent">point</span></a>
+  <div class="nav-links"><a href="index.html">Home</a><a href="tasks.html">Tasks</a><a href="about.html">About</a></div>
+  <div class="nav-actions"><a href="register.html" class="btn btn-gold btn-sm">Join Free</a><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div>
+</div></div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="index.html">🏠 Home</a><a href="tasks.html">✅ Tasks</a><a href="register.html" class="btn btn-gold">Join Free</a></div>
+
+<div class="auth-page">
+  <div class="auth-bg"></div>
+  <div class="auth-card">
+    <div class="flex-center mb-24"><a href="index.html" class="logo"><div class="logo-mark">G</div>Grind<span class="accent">point</span></a></div>
+    <h1 style="font-family:var(--serif);font-size:26px;font-weight:800;text-align:center;">Welcome Back 👋</h1>
+    <p style="color:var(--text-dim);text-align:center;font-size:15px;margin-top:8px;">Sign in to continue earning</p>
+
+    <form id="loginForm" style="margin-top:28px;">
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <input type="email" id="email" class="form-input" placeholder="yourname@gmail.com" autocomplete="email"/>
+        <div class="error-msg"></div>
+      </div>
+      <div class="form-group">
+        <div class="flex-between mb-8">
+          <label class="form-label" for="password" style="margin-bottom:0;">Password</label>
+          <a href="#" class="auth-link" style="font-size:13px;">Forgot password?</a>
+        </div>
+        <div style="position:relative;">
+          <input type="password" id="password" class="form-input" placeholder="Your password" autocomplete="current-password"/>
+          <button type="button" id="togglePass" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:18px;">👁</button>
+        </div>
+        <div class="error-msg"></div>
+      </div>
+      <div class="form-group">
+        <div class="check-row"><input type="checkbox" id="remember"/><label for="remember">Remember me on this device</label></div>
+      </div>
+      <button type="submit" class="btn btn-gold btn-block btn-lg">Sign In →</button>
+    </form>
+
+    <p style="text-align:center;margin-top:20px;font-size:15px;color:var(--text-dim);">New to Grindpoint? <a href="register.html" class="auth-link">Create free account</a></p>
+
+    <!-- Live withdrawal ticker -->
+    <div class="card card-flat mt-24" style="padding:14px 18px;">
+      <div style="font-size:11px;color:var(--text-faint);text-transform:uppercase;font-weight:700;letter-spacing:1px;margin-bottom:8px;">🟡 Recent Withdrawals</div>
+      <div id="ticker" style="font-size:13px;color:var(--text-dim);transition:opacity .4s ease;"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+document.getElementById('togglePass').addEventListener('click', function() {
+  const p = document.getElementById('password');
+  p.type = p.type === 'password' ? 'text' : 'password';
+  this.textContent = p.type === 'password' ? '👁' : '🙈';
+});
+
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  clearErrors();
+  const em = document.getElementById('email').value.trim();
+  const pw = document.getElementById('password').value;
+  let ok = true;
+  if (!validateEmail(em)) { showFieldError('email','Enter a valid email address'); ok=false; }
+  if (!pw)                { showFieldError('password','Enter your password'); ok=false; }
+  if (!ok) return;
+
+  const btn = this.querySelector('[type=submit]');
+  setBtnLoading(btn,'Signing In…');
+  // TODO: replace with real API call
+  setTimeout(() => {
+    showToast('Welcome back! 🎉');
+    setTimeout(() => window.location.href = 'dashboard.html', 900);
+  }, 1200);
+});
+
+startTicker('ticker');
+</script>
+</body>
+</html>

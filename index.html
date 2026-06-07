@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Grindpoint — Earn Real Money Online in Nigeria</title>
+<meta name="description" content="Complete simple tasks, earn real Naira. Nigeria's most trusted online earning platform. 50,000+ users earning daily."/>
+<link rel="stylesheet" href="css/style.css"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c9a84c'/><text y='24' x='5' font-size='22' font-weight='900' fill='%230a0800'>G</text></svg>"/>
+<style>
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding-top: 70px;
+  position: relative; overflow: hidden;
+}
+.hero-glow {
+  position: absolute; top: -20%; left: 50%; transform: translateX(-50%);
+  width: 900px; height: 600px;
+  background: radial-gradient(ellipse, rgba(201,168,76,.10) 0%, rgba(201,168,76,.04) 35%, transparent 70%);
+  pointer-events: none;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+  pointer-events: none;
+}
+.hero-grid::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; right: 0; height: 220px;
+  background: linear-gradient(transparent, var(--bg));
+}
+.hero-lines { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.hero-lines::before, .hero-lines::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(201,168,76,.12), transparent);
+}
+.hero-lines::before { left: calc(50% - 400px); }
+.hero-lines::after  { right: calc(50% - 400px); }
+
+.hero-content { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; text-align: center; padding: 90px 20px; }
+.hero-title {
+  font-size: clamp(42px,7.5vw,84px);
+  font-weight: 900; line-height: 1.02;
+  letter-spacing: -2px; margin: 24px 0;
+}
+.hero-title em {
+  font-style: normal; color: var(--gold-light); position: relative;
+}
+.hero-title em::after {
+  content: ''; position: absolute;
+  bottom: -4px; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.hero-sub {
+  font-size: clamp(16px,2.2vw,19px); color: var(--text-dim);
+  max-width: 580px; margin: 0 auto 36px; line-height: 1.75;
+}
+.hero-actions { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.hero-trust {
+  display: flex; align-items: center; justify-content: center;
+  gap: 36px; margin-top: 56px; flex-wrap: wrap;
+}
+.trust-item { text-align: center; }
+.trust-num {
+  font-family: var(--serif); font-size: 30px;
+  font-weight: 800; color: var(--gold-light); line-height: 1;
+}
+.trust-lbl { font-size: 12px; color: var(--text-dim); margin-top: 4px; text-transform: uppercase; letter-spacing: .5px; font-weight: 500; }
+.trust-sep { width: 1px; height: 44px; background: linear-gradient(to bottom, transparent, var(--border), transparent); }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo"><div class="logo-mark">G</div>Grind<span class="accent">point</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="tasks.html">Tasks</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="referral.html">Referral</a>
+        <a href="about.html">About</a>
+      </div>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Sign In</a>
+        <a href="register.html" class="btn btn-gold btn-sm">Join Free</a>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a>
+  <a href="tasks.html">✅ Tasks</a>
+  <a href="leaderboard.html">🏆 Leaderboard</a>
+  <a href="referral.html">🔗 Referral</a>
+  <a href="about.html">ℹ️ About</a>
+  <a href="login.html" class="btn btn-outline">Sign In</a>
+  <a href="register.html" class="btn btn-gold">Join Free →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-lines"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="fade-up"><span class="label">🇳🇬 Nigeria's Most Trusted Earn-Online Platform</span></div>
+      <h1 class="hero-title fade-up-1">Complete Tasks.<br>Earn <em>Real Naira</em>.<br>Every Single Day.</h1>
+      <p class="hero-sub fade-up-2">Join over 50,000 Nigerians earning from simple online tasks — surveys, social media, videos, and app testing. Get paid directly to your bank. No scam. No wahala.</p>
+      <div class="hero-actions fade-up-3">
+        <a href="register.html" class="btn btn-gold btn-lg">Start Earning Today →</a>
+        <a href="#how-it-works" class="btn btn-outline btn-lg">See How It Works</a>
+      </div>
+      <div class="hero-trust fade-up-4">
+        <div class="trust-item"><div class="trust-num" data-count="50" data-suffix="k+">50k+</div><div class="trust-lbl">Active Earners</div></div>
+        <div class="trust-sep"></div>
+        <div class="trust-item"><div class="trust-num">₦12M+</div><div class="trust-lbl">Total Paid Out</div></div>
+        <div class="trust-sep"></div>
+        <div class="trust-item"><div class="trust-num" data-count="1248" data-suffix="+">1,248+</div><div class="trust-lbl">Daily Tasks</div></div>
+        <div class="trust-sep"></div>
+        <div class="trust-item"><div class="trust-num">4.9 ★</div><div class="trust-lbl">User Rating</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stat-bar">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-val" data-count="50421">50,421</div><div class="stat-lbl">Registered Users</div></div>
+      <div class="stat-item"><div class="stat-val">₦12.4M+</div><div class="stat-lbl">Paid to Nigerians</div></div>
+      <div class="stat-item"><div class="stat-val" data-count="1248">1,248</div><div class="stat-lbl">Tasks Available Today</div></div>
+      <div class="stat-item"><div class="stat-val">₦500</div><div class="stat-lbl">Minimum Withdrawal</div></div>
+      <div class="stat-item"><div class="stat-val">24hrs</div><div class="stat-lbl">Payment Processing</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <div class="gold-rule"></div>
+      <span class="label">Simple Process</span>
+      <h2 class="section-title">How Grindpoint Works</h2>
+      <p class="section-sub">From signup to your first payout in three straightforward steps. No technical skills required.</p>
+    </div>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">📝</div>
+        <div class="step-title">Create Free Account</div>
+        <p class="step-desc">Register in under two minutes with your name, email, and phone number. Completely free — no payment required, ever. Get ₦250 welcome bonus instantly.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">✅</div>
+        <div class="step-title">Pick & Complete Tasks</div>
+        <p class="step-desc">Browse hundreds of tasks — surveys, social media, video watching, app testing. Choose what fits your schedule and earn immediately.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">💰</div>
+        <div class="step-title">Withdraw Your Earnings</div>
+        <p class="step-desc">Cash out to any Nigerian bank — GTBank, Opay, Palmpay, Kuda, and more. Minimum ₦500. Processed within 24 hours, no fees.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TASKS PREVIEW -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="section-header">
+      <div class="gold-rule"></div>
+      <span class="label">Live Now</span>
+      <h2 class="section-title">Available Tasks Right Now</h2>
+      <p class="section-sub">Fresh tasks added every morning. Complete them before slots run out.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;max-width:720px;margin:0 auto;">
+      <div class="task-row"><div class="task-left"><div class="task-ico">📋</div><div><div class="task-name">Consumer Electronics Survey</div><div class="task-meta">Survey · Easy · 48 slots left</div></div></div><div class="task-right"><div class="task-reward">₦350</div><div class="task-time">⏱ 5 mins</div></div></div>
+      <div class="task-row"><div class="task-left"><div class="task-ico">▶️</div><div><div class="task-name">Watch & Rate YouTube Ad</div><div class="task-meta">Video · Very Easy · 120 slots left</div></div></div><div class="task-right"><div class="task-reward">₦150</div><div class="task-time">⏱ 2 mins</div></div></div>
+      <div class="task-row"><div class="task-left"><div class="task-ico">📱</div><div><div class="task-name">Follow Instagram Page & Comment</div><div class="task-meta">Social Media · Easy · 75 slots left</div></div></div><div class="task-right"><div class="task-reward">₦200</div><div class="task-time">⏱ 3 mins</div></div></div>
+      <div class="task-row"><div class="task-left"><div class="task-ico">📲</div><div><div class="task-name">Test New Fintech App & Report</div><div class="task-meta">App Testing · Medium · 20 slots left</div></div></div><div class="task-right"><div class="task-reward">₦750</div><div class="task-time">⏱ 10 mins</div></div></div>
+      <div class="task-row"><div class="task-left"><div class="task-ico">📊</div><div><div class="task-name">Transcribe Audio Clip (Yoruba)</div><div class="task-meta">Data Entry · Advanced · 15 slots left</div></div></div><div class="task-right"><div class="task-reward">₦1,200</div><div class="task-time">⏱ 20 mins</div></div></div>
+    </div>
+    <div class="text-center mt-32"><a href="register.html" class="btn btn-gold btn-lg">Join Free to See All Tasks →</a></div>
+  </div>
+</section>
+
+<!-- WHY GRINDPOINT -->
+<section class="section" style="background:var(--bg2);padding:80px 0;">
+  <div class="container">
+    <div class="section-header">
+      <div class="gold-rule"></div>
+      <span class="label">Why Choose Us</span>
+      <h2 class="section-title">Built for Nigerians, by Nigerians</h2>
+      <p class="section-sub">We understand the hustle. Every feature is designed with you in mind.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><span class="feature-icon">🔒</span><div class="feature-title">100% Legitimate</div><p class="feature-desc">CAC-registered business. Verified tasks from real companies. Thousands of successful withdrawals as proof.</p></div>
+      <div class="feature-card"><span class="feature-icon">⚡</span><div class="feature-title">Fast Payments</div><p class="feature-desc">Withdraw to any Nigerian bank within 24 hours. Opay, Palmpay, Kuda, GTBank — fully supported, zero fees.</p></div>
+      <div class="feature-card"><span class="feature-icon">📱</span><div class="feature-title">Works on Any Phone</div><p class="feature-desc">No laptop needed. Works perfectly on any Android or iPhone. Earn from anywhere across Nigeria.</p></div>
+      <div class="feature-card"><span class="feature-icon">🏆</span><div class="feature-title">Rewards & Rankings</div><p class="feature-desc">Earn bonus points, climb the leaderboard, and unlock higher-paying tasks as you level up.</p></div>
+      <div class="feature-card"><span class="feature-icon">🤝</span><div class="feature-title">Referral Programme</div><p class="feature-desc">Earn ₦300 for every friend you refer. No cap on referrals — stack passive income indefinitely.</p></div>
+      <div class="feature-card"><span class="feature-icon">🎯</span><div class="feature-title">1,000+ Tasks Daily</div><p class="feature-desc">Fresh tasks every morning. You will never run short — morning, afternoon, or midnight hustle.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="gold-rule"></div>
+      <span class="label">Real Stories</span>
+      <h2 class="section-title">What Our Users Are Saying</h2>
+      <p class="section-sub">50,000+ Nigerians earning daily. Here are some of their stories.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><div class="testi-quote">"</div><p class="testi-text">I was very sceptical at first but I have now withdrawn over ₦45,000 this month alone. The tasks are straightforward and payment arrives fast. This is genuinely legit.</p><div class="testi-author"><div class="testi-avatar">AO</div><div><div class="testi-name">Adeola Okonkwo</div><div class="testi-loc">Lagos · Earned ₦45,200</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><div class="testi-quote">"</div><p class="testi-text">As a student in Ibadan, this platform has been a lifesaver. I complete tasks between lectures and cash out every Friday. Already referred twelve friends!</p><div class="testi-author"><div class="testi-avatar">EM</div><div><div class="testi-name">Emmanuel Musa</div><div class="testi-loc">Ibadan · Earned ₦28,500</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><div class="testi-quote">"</div><p class="testi-text">I run a small business and use Grindpoint during quiet hours. The referral bonus is exceptional — I have earned more from referrals than tasks at this point.</p><div class="testi-author"><div class="testi-avatar">FC</div><div><div class="testi-name">Fatima Chukwu</div><div class="testi-loc">Abuja · Earned ₦62,800</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta-wrap">
+      <div class="cta-corner-br"></div>
+      <div class="mb-16"><span class="label">Join Today — It's Free</span></div>
+      <h2 class="cta-title">Ready to Start Earning?</h2>
+      <p class="cta-sub">Over 50,000 Nigerians are already earning on Grindpoint. It takes less than two minutes to join.</p>
+      <div class="cta-actions">
+        <a href="register.html" class="btn btn-gold btn-lg">Create Free Account →</a>
+        <a href="tasks.html" class="btn btn-outline btn-lg">Browse Tasks</a>
+      </div>
+      <p class="cta-footnote">✓ Free to join &nbsp; ✓ No hidden fees &nbsp; ✓ Withdraw anytime &nbsp; ✓ CAC Registered</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-mark">G</div>Grind<span class="accent">point</span></a><p>Nigeria's most trusted online earning platform. Complete simple tasks, earn real Naira, build financial freedom.</p><div class="footer-socials mt-16"><div class="soc-btn">𝕏</div><div class="soc-btn">📷</div><div class="soc-btn">💬</div><div class="soc-btn">✈️</div></div></div>
+      <div class="footer-col"><h4>Platform</h4><a href="tasks.html">Browse Tasks</a><a href="leaderboard.html">Leaderboard</a><a href="referral.html">Referral Programme</a><a href="dashboard.html">My Dashboard</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="about.html#contact">Contact</a><a href="about.html#faq">FAQs</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Grindpoint Technologies Ltd. All rights reserved. RC: 1234567</p><p>🇳🇬 Proudly Nigerian</p></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // task rows clickable on homepage
+  document.querySelectorAll('.task-row').forEach(r =>
+    r.addEventListener('click', () => window.location.href = 'register.html')
+  );
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Leaderboard — Grindpoint</title>
+<link rel="stylesheet" href="css/style.css"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c9a84c'/><text y='24' x='5' font-size='22' font-weight='900' fill='%230a0800'>G</text></svg>"/>
+</head>
+<body>
+<nav class="navbar"><div class="container"><div class="navbar-inner">
+  <a href="index.html" class="logo"><div class="logo-mark">G</div>Grind<span class="accent">point</span></a>
+  <div class="nav-links"><a href="index.html">Home</a><a href="tasks.html">Tasks</a><a href="leaderboard.html">Leaderboard</a><a href="referral.html">Referral</a><a href="about.html">About</a></div>
+  <div class="nav-actions"><a href="login.html" class="btn btn-outline btn-sm">Sign In</a><a href="register.html" class="btn btn-gold btn-sm">Join Free</a><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div>
+</div></div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="index.html">🏠 Home</a><a href="tasks.html">✅ Tasks</a><a href="leaderboard.html">🏆 Leaderboard</a><a href="referral.html">🔗 Referral</a><a href="login.html" class="btn btn-outline">Sign In</a><a href="register.html" class="btn btn-gold">Join Free</a></div>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="gold-rule"></div>
+    <span class="label">🏆 Monthly Rankings</span>
+    <h1 class="page-hero-title">Leaderboard</h1>
+    <p class="page-hero-sub">Nigeria's top earners this month. Grind harder to claim your spot.</p>
+    <div style="display:flex;justify-content:center;gap:8px;margin-top:24px;position:relative;z-index:1;" class="filter-bar">
+      <button class="filter-btn active" data-period="weekly">This Week</button>
+      <button class="filter-btn" data-period="monthly">This Month</button>
+      <button class="filter-btn" data-period="alltime">All Time</button>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="padding-top:0;">
+  <div class="container">
+
+    <!-- TOP 3 -->
+    <div class="lb-top3">
+      <!-- 2nd -->
+      <div class="lb-card">
+        <div class="lb-rank">🥈</div>
+        <div class="lb-avatar" style="background:linear-gradient(135deg,#9a9a9a,#5a5a5a);color:#fff;font-size:18px;">EK</div>
+        <div class="lb-name">Emeka Kelechi</div>
+        <div class="lb-city">Enugu, Nigeria</div>
+        <div class="lb-amount">₦38,750</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-top:6px;">62 tasks · 145 referrals</div>
+      </div>
+      <!-- 1st -->
+      <div class="lb-card first" style="transform:translateY(-14px);">
+        <div class="lb-rank" style="font-size:36px;">👑</div>
+        <div class="lb-avatar" style="width:72px;height:72px;font-size:26px;">FC</div>
+        <div class="lb-name" style="font-size:18px;">Fatima Chukwu</div>
+        <div class="lb-city">Abuja, Nigeria</div>
+        <div class="lb-amount" style="font-size:26px;">₦62,800</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-top:6px;">89 tasks · 247 referrals</div>
+        <div class="mt-8"><span class="label" style="font-size:10px;">👑 Top Grinder</span></div>
+      </div>
+      <!-- 3rd -->
+      <div class="lb-card">
+        <div class="lb-rank">🥉</div>
+        <div class="lb-avatar" style="background:linear-gradient(135deg,#cd7f32,#8b4513);color:#fff;font-size:18px;">AO</div>
+        <div class="lb-name">Adeola Okonkwo</div>
+        <div class="lb-city">Lagos, Nigeria</div>
+        <div class="lb-amount">₦45,200</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-top:6px;">78 tasks · 96 referrals</div>
+      </div>
+    </div>
+
+    <!-- FULL TABLE -->
+    <div class="lb-table">
+      <div class="lb-table-header"><div>#</div><div>User</div><div>Earnings</div><div>Tasks</div></div>
+      <div class="lb-row"><div class="lb-row-rank text-gold">4</div><div class="lb-row-user"><div class="lb-row-avatar" style="background:var(--gold-glow);color:var(--gold);">TM</div><div><div class="lb-row-name">Tunde Musa</div><div style="font-size:12px;color:var(--text-dim);">Ibadan, Oyo</div></div></div><div class="lb-row-earn">₦29,500</div><div class="lb-row-tasks">54 tasks</div></div>
+      <div class="lb-row"><div class="lb-row-rank">5</div><div class="lb-row-user"><div class="lb-row-avatar">GI</div><div><div class="lb-row-name">Grace Ike</div><div style="font-size:12px;color:var(--text-dim);">Port Harcourt, Rivers</div></div></div><div class="lb-row-earn">₦24,100</div><div class="lb-row-tasks">43 tasks</div></div>
+      <div class="lb-row"><div class="lb-row-rank">6</div><div class="lb-row-user"><div class="lb-row-avatar">BA</div><div><div class="lb-row-name">Bola Adeyemi</div><div style="font-size:12px;color:var(--text-dim);">Lagos Island, Lagos</div></div></div><div class="lb-row-earn">₦21,850</div><div class="lb-row-tasks">38 tasks</div></div>
+      <div class="lb-row"><div class="lb-row-rank">7</div><div class="lb-row-user"><div class="lb-row-avatar">NU</div><div><div class="lb-row-name">Ngozi Uche</div><div style="font-size:12px;color:var(--text-dim);">Owerri, Imo</div></div></div><div class="lb-row-earn">₦19,600</div><div class="lb-row-tasks">36 tasks</div></div>
+      <div class="lb-row"><div class="lb-row-rank">8</div><div class="lb-row-user"><div class="lb-row-avatar">ID</div><div><div class="lb-row-name">Ibrahim Dauda</div><div style="font-size:12px;color:var(--text-dim);">Kano, Kano</div></div></div><div class="lb-row-earn">₦17,200</div><div class="lb-row-tasks">29 tasks</div></div>
+      <div class="lb-row"><div class="lb-row-rank">9</div><div class="lb-row-user"><div class="lb-row-avatar">CO</div><div><div class="lb-row-name">Chioma Obi</div><div style="font-size:12px;color:var(--text-dim);">Onitsha, Anambra</div></div></div><div class="lb-row-earn">₦15,800</div><div class="lb-row-tasks">27 tasks</div></div>
+      <div class="lb-row"><div class="lb-row-rank">10</div><div class="lb-row-user"><div class="lb-row-avatar">SA</div><div><div class="lb-row-name">Sunday Afolabi</div><div style="font-size:12px;color:var(--text-dim);">Akure, Ondo</div></div></div><div class="lb-row-earn">₦14,350</div><div class="lb-row-tasks">24 tasks</div></div>
+    </div>
+
+    <!-- MONTHLY PRIZES -->
+    <div class="section-header mt-48">
+      <div class="gold-rule"></div>
+      <span class="label">🎁 Monthly Prizes</span>
+      <h2 class="section-title">Top 3 Get Extra Bonuses</h2>
+      <p class="section-sub">Besides regular earnings, top performers get extra Naira every month.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+      <div class="card card-gold text-center"><div style="font-size:38px;margin-bottom:12px;">👑</div><div style="font-family:var(--serif);font-size:22px;font-weight:800;color:var(--gold-light);">₦15,000</div><div style="font-weight:700;margin-top:4px;">1st Place Bonus</div><div style="font-size:13px;color:var(--text-dim);margin-top:6px;">+ Featured on our socials</div></div>
+      <div class="card text-center"><div style="font-size:38px;margin-bottom:12px;">🥈</div><div style="font-family:var(--serif);font-size:22px;font-weight:800;">₦8,000</div><div style="font-weight:700;margin-top:4px;">2nd Place Bonus</div><div style="font-size:13px;color:var(--text-dim);margin-top:6px;">+ Grindpoint Pro Badge</div></div>
+      <div class="card text-center"><div style="font-size:38px;margin-bottom:12px;">🥉</div><div style="font-family:var(--serif);font-size:22px;font-weight:800;">₦5,000</div><div style="font-weight:700;margin-top:4px;">3rd Place Bonus</div><div style="font-size:13px;color:var(--text-dim);margin-top:6px;">+ Priority task access</div></div>
+    </div>
+
+    <div class="cta-wrap mt-48"><div class="cta-corner-br"></div>
+      <h2 class="cta-title">Think You Can Make the Top 10?</h2>
+      <p class="cta-sub">Join free, complete tasks daily, refer friends. The grind starts now.</p>
+      <div class="cta-actions"><a href="register.html" class="btn btn-gold btn-lg">Start Grinding →</a><a href="tasks.html" class="btn btn-outline btn-lg">View Tasks</a></div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer"><div class="container">
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-mark">G</div>Grind<span class="accent">point</span></a><p>Nigeria's most trusted online earning platform.</p></div>
+    <div class="footer-col"><h4>Platform</h4><a href="tasks.html">Browse Tasks</a><a href="leaderboard.html">Leaderboard</a><a href="referral.html">Referral</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="about.html#contact">Contact</a></div>
+    <div class="footer-col"><h4>Legal</h4><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Grindpoint Technologies Ltd. RC: 1234567</p><p>🇳🇬 Proudly Nigerian</p></div>
+</div></footer>
+
+<script src="js/main.js"></script>
+<script>
+document.querySelectorAll('[data-period]').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('[data-period]').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    showToast('Showing ' + this.textContent + ' rankings');
+  });
+});
+</script>
+</body>
+</html>
